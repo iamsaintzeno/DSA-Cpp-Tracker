@@ -51,3 +51,45 @@ public:
         
     }
 };
+
+
+class Solution {
+public:
+    vector<vector<int>> verticalTraversal(TreeNode* root) {
+        vector<vector<int>> ans ;
+        if(root == NULL) return ans ;
+        map<int, map<int,multiset<int>>> mp ;
+        queue<pair<TreeNode* , pair<int,int>>> q ;
+
+        q.push({root,{0,0}});
+        while(!q.empty()){
+            auto p = q.front() ;
+            q.pop() ;
+            TreeNode* node = p.first ;
+            int r = p.second.first ;
+            int c = p.second.second ;
+
+            mp[c][r].insert(node->val) ;
+
+            if(node->left != NULL){
+                q.push({node->left,{r+1,c-1}});
+            }
+            if(node->right != NULL){
+                q.push({node->right,{r+1,c+1}});
+            }
+        }
+
+        for(auto & col : mp){
+            vector<int> temp ;
+            for(auto & row : col.second){
+                for(auto & s : row.second){
+                    temp.push_back(s) ;
+                }
+            }
+            ans.push_back(temp) ;
+        }
+
+        return ans ;
+
+    }
+};
